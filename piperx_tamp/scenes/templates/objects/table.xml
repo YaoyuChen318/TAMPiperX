@@ -1,0 +1,12 @@
+<!-- Table: 80 x 90 cm top, 4 cm thick, 75 cm high.  The body origin is the
+     centre of the TOP face (z = 0 is the table surface).  Fixed (no joint).
+     Friction is low on purpose: objects carry their own pad-pair value and
+     MuJoCo uses the element-wise max (scenes/physics.py: TABLE_FRICTION). -->
+<body pos="0 0 0">
+  <geom name="_top" type="box" size="0.40 0.45 0.02" pos="0 0 -0.02"
+        rgba="0.62 0.50 0.38 1" friction="0.3 0 0"/>
+  <geom type="box" size="0.025 0.025 0.355" pos=" 0.36  0.41 -0.395" rgba="0.35 0.30 0.25 1"/>
+  <geom type="box" size="0.025 0.025 0.355" pos="-0.36  0.41 -0.395" rgba="0.35 0.30 0.25 1"/>
+  <geom type="box" size="0.025 0.025 0.355" pos=" 0.36 -0.41 -0.395" rgba="0.35 0.30 0.25 1"/>
+  <geom type="box" size="0.025 0.025 0.355" pos="-0.36 -0.41 -0.395" rgba="0.35 0.30 0.25 1"/>
+</body>

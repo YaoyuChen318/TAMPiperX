@@ -1,0 +1,8 @@
+<!-- Block: 4 cm wooden cube, 50 g.  Wood pad friction 0.5 is an estimate
+     (physics.PAD_FRICTION["wood"]); stiff contacts. -->
+<body pos="0 0 0">
+  <joint name="_freejoint" type="free"/>
+  <geom name="_geom" type="box" size="0.02 0.02 0.02" mass="0.05"
+        rgba="0.8 0.2 0.2 1" friction="0.5 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+</body>

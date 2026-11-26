@@ -1,0 +1,10 @@
+{
+  "_comment": "Three blocks in front of the PiPER X and the grey place plate. pos [x, y]: set down on the table; yaw in degrees.",
+  "table": true,
+  "objects": [
+    {"type": "block",       "name": "red_block",   "pos": [0.30, -0.12], "yaw": 17.19, "rgba": [0.9, 0.2, 0.2, 1]},
+    {"type": "block",       "name": "green_block", "pos": [0.32,  0.02],               "rgba": [0.2, 0.8, 0.3, 1]},
+    {"type": "cuboid",      "name": "blue_box",    "pos": [0.26,  0.14], "yaw": -22.92},
+    {"type": "place_plate", "name": "place_plate", "pos": [0.18, -0.28, 0.0]}
+  ]
+}

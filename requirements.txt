@@ -1,0 +1,13 @@
+mujoco>=3.2
+mink>=0.0.5
+daqp
+numpy
+scipy
+opencv-python
+matplotlib
+# GraspGen client (optional)
+pyzmq
+msgpack
+msgpack-numpy
+# tests
+pytest

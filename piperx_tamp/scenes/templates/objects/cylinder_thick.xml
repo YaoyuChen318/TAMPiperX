@@ -1,0 +1,11 @@
+<!-- Cylinder Thick: wooden dowel, r = 2.00 cm, 14 cm tall,
+     106 g (wood ~600 kg/m^3).  TAMPanda's cylinders are 16-24 cm tall
+     with inflated inertia; these are shorter for the PiPER X's smaller
+     workspace and keep their physical inertia.  Wood pad friction 0.5 is an
+     estimate (physics.PAD_FRICTION["wood"]); stiff contacts. -->
+<body pos="0 0 0">
+  <joint name="_freejoint" type="free"/>
+  <geom name="_geom" type="cylinder" size="0.02 0.07" mass="0.1056"
+        rgba="0.8 0.2 0.2 1" friction="0.5 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+</body>

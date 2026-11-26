@@ -1,0 +1,8 @@
+<!-- Platform Large: wooden box 15 x 10 x 5 cm, 220 g
+     (blocks-world pieces; ~600 kg/m^3 wood).  Stiff contacts. -->
+<body pos="0 0 0">
+  <joint name="_freejoint" type="free"/>
+  <geom name="_geom" type="box" size="0.075 0.05 0.025" mass="0.22"
+        rgba="0.6 0.6 0.6 1" friction="0.5 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+</body>

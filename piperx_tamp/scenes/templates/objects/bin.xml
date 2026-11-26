@@ -1,0 +1,22 @@
+<!-- Bin: open corrugated-cardboard box, 20 x 20 x 10 cm outside, B-flute 3.2 mm
+     walls, 67 g (0.56 kg/m^2 x 0.12 m^2) split over floor and walls by area.
+     Body origin = centre of the floor's underside.
+     Pad friction cardboard 0.55 (physics.PAD_FRICTION), stiff contacts. -->
+<body pos="0 0 0">
+  <joint name="_freejoint" type="free"/>
+  <geom name="_part0" type="box" size="0.1 0.1 0.0016" pos="0 0 0.0016" mass="0.0224"
+        rgba="0.72 0.55 0.35 1" friction="0.55 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+  <geom name="_part1" type="box" size="0.0016 0.1 0.05" pos="-0.0984 0 0.05" mass="0.0112"
+        rgba="0.72 0.55 0.35 1" friction="0.55 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+  <geom name="_part2" type="box" size="0.0016 0.1 0.05" pos="0.0984 0 0.05" mass="0.0112"
+        rgba="0.72 0.55 0.35 1" friction="0.55 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+  <geom name="_part3" type="box" size="0.0968 0.0016 0.05" pos="0 -0.0984 0.05" mass="0.0112"
+        rgba="0.72 0.55 0.35 1" friction="0.55 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+  <geom name="_part4" type="box" size="0.0968 0.0016 0.05" pos="0 0.0984 0.05" mass="0.0112"
+        rgba="0.72 0.55 0.35 1" friction="0.55 0.004 0.0001" condim="4"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+</body>

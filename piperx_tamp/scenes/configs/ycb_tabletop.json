@@ -1,0 +1,22 @@
+{
+  "_comment": "Six YCB objects (real masses, cached / downloaded) and the place plate.",
+  "table": true,
+  "resources": {
+    "tomato_soup_can": {"type": "ycb", "name": "tomato_soup_can"},
+    "gelatin_box":     {"type": "ycb", "name": "gelatin_box"},
+    "potted_meat_can": {"type": "ycb", "name": "potted_meat_can"},
+    "mustard_bottle":  {"type": "ycb", "name": "mustard_bottle"},
+    "sugar_box":       {"type": "ycb", "name": "sugar_box"},
+    "mug":             {"type": "ycb", "name": "mug"},
+    "place_plate":     {"type": "builtin", "name": "place_plate"}
+  },
+  "objects": [
+    {"type": "tomato_soup_can", "pos": [0.28, -0.16]},
+    {"type": "gelatin_box",     "pos": [0.40, -0.10], "yaw": 17.19},
+    {"type": "potted_meat_can", "pos": [0.30,  0.02], "yaw": 11.46},
+    {"type": "mustard_bottle",  "pos": [0.42,  0.10]},
+    {"type": "sugar_box",       "pos": [0.27,  0.18]},
+    {"type": "mug",             "pos": [0.40, -0.25]},
+    {"type": "place_plate",     "pos": [0.18, -0.30, 0.0]}
+  ]
+}

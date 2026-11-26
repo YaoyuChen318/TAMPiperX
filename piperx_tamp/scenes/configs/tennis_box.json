@@ -1,0 +1,12 @@
+{
+  "_comment": "A 20 x 20 x 10 cm open cardboard box (bin) and an ITF tennis ball.",
+  "table": true,
+  "resources": {
+    "bin":         {"type": "builtin", "name": "bin"},
+    "tennis_ball": {"type": "builtin", "name": "tennis_ball"}
+  },
+  "objects": [
+    {"type": "bin",         "name": "paper_box",   "pos": [0.28, -0.20, 0.0]},
+    {"type": "tennis_ball", "name": "tennis_ball", "pos": [0.30,  0.10]}
+  ]
+}

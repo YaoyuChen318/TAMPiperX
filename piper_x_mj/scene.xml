@@ -1,0 +1,88 @@
+<mujoco model="piper_x scene">
+  <include file="piper_x.xml"/>
+
+  <!-- contact solver: see piperx_tamp/scenes/physics.py (SOLVER) -->
+  <option cone="elliptic" impratio="10" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+
+  <statistic center="0.25 0 0.2" extent="0.8"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="cardboard" rgba="0.72 0.55 0.35 1"/>
+    <material name="tennis_felt" rgba="0.80 0.90 0.15 1"/>
+  </asset>
+
+  <default>
+    <!-- objects: stiff contacts (physics.CONTACT_SOLREF / CONTACT_SOLIMP) -->
+    <default class="object">
+      <geom condim="4" solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <body name="target" mocap="true" pos="0.25 0 0.25">
+      <geom type="box" size="0.01 0.01 0.01" contype="0" conaffinity="0" rgba="0.6 0.3 0.3 0.4"/>
+    </body>
+
+    <!-- bin: open cardboard box 20 x 20 x 10 cm, B-flute 3.2 mm, 67 g split by area
+         (registry "bin"); origin = centre of the floor's underside -->
+    <body name="bin" pos="0.28 -0.20 0" childclass="object">
+      <freejoint name="bin_freejoint"/>
+      <geom name="bin_part0" type="box" size="0.1 0.1 0.0016" pos="0 0 0.0016" mass="0.0224"
+            material="cardboard" friction="0.55 0.004 0.0001"/>
+      <geom name="bin_part1" type="box" size="0.0016 0.1 0.05" pos="-0.0984 0 0.05" mass="0.0112"
+            material="cardboard" friction="0.55 0.004 0.0001"/>
+      <geom name="bin_part2" type="box" size="0.0016 0.1 0.05" pos="0.0984 0 0.05" mass="0.0112"
+            material="cardboard" friction="0.55 0.004 0.0001"/>
+      <geom name="bin_part3" type="box" size="0.0968 0.0016 0.05" pos="0 -0.0984 0.05" mass="0.0112"
+            material="cardboard" friction="0.55 0.004 0.0001"/>
+      <geom name="bin_part4" type="box" size="0.0968 0.0016 0.05" pos="0 0.0984 0.05" mass="0.0112"
+            material="cardboard" friction="0.55 0.004 0.0001"/>
+    </body>
+
+    <!-- tennis ball (ITF): d = 6.70 cm, 58 g, felt (friction estimate), rolling
+         friction so it comes to rest (registry "tennis_ball") -->
+    <body name="tennis_ball" pos="0.30 0.10 0.0335" childclass="object">
+      <freejoint name="tennis_ball_freejoint"/>
+      <geom name="tennis_ball_geom" type="sphere" size="0.0335" mass="0.058" condim="6"
+            material="tennis_felt" friction="0.6 0.004 0.0005"/>
+    </body>
+  </worldbody>
+
+  <!-- bounce: the ball's contacts with the floor and the bin are underdamped,
+       coefficient of restitution ~0.73 (ITF rebound 135-147 cm from 254 cm);
+       its contacts with the fingers keep the stiff object values -->
+  <contact>
+    <pair geom1="tennis_ball_geom" geom2="floor" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+    <pair geom1="tennis_ball_geom" geom2="bin_part0" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+    <pair geom1="tennis_ball_geom" geom2="bin_part1" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+    <pair geom1="tennis_ball_geom" geom2="bin_part2" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+    <pair geom1="tennis_ball_geom" geom2="bin_part3" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+    <pair geom1="tennis_ball_geom" geom2="bin_part4" condim="6" friction="0.6 0.6 0.004 0.0005 0.0005"
+          solref="0.02 0.1" solimp="0.9 0.95 0.001 0.5 2"/>
+  </contact>
+
+  <keyframe>
+    <!-- arm (6) + fingers (2) + bin free joint (7) + ball free joint (7) -->
+    <key name="home"
+         qpos="0 0.5 -0.5 0 0 0 0.04 -0.04  0.28 -0.2 0 1 0 0 0  0.3 0.1 0.0335 1 0 0 0"
+         ctrl="0 0.5 -0.5 0 0 0 0.04" mpos="0.25 0 0.25" mquat="1 0 0 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,5 @@
+<!-- Place plate: fixed 14 x 14 cm grey plate, 5 mm thick, on the table.
+     Body origin = centre of its underside (top face at z = 0.005). -->
+<body pos="0 0 0">
+  <geom name="_geom" type="box" size="0.07 0.07 0.0025" pos="0 0 0.0025" rgba="0.3 0.3 0.3 1"/>
+</body>

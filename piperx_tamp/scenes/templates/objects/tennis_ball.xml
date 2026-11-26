@@ -1,0 +1,14 @@
+<!-- Tennis ball (ITF type 2): d = 6.70 cm (6.54-6.86), 58 g (56.0-59.4).
+     Felt pad friction 0.6 and rolling friction 0.0005 m are estimates
+     (physics.PAD_FRICTION["felt"], TENNIS_BALL_ROLLING); condim 6 so it can
+     come to rest.  piperx_impact = solref of its contacts with surfaces
+     (table, floor, bins, zones): the builder turns it into explicit <pair>s,
+     coefficient of restitution ~0.73 (ITF rebound 135-147 cm from 254 cm);
+     the finger contacts keep the stiff values below. -->
+<body pos="0 0 0">
+  <joint name="_freejoint" type="free"/>
+  <geom name="_geom" type="sphere" size="0.0335" mass="0.058" condim="6"
+        rgba="0.80 0.90 0.15 1" friction="0.6 0.004 0.0005"
+        solref="0.004 1" solimp="0.99 0.999 0.0005 0.5 2"
+        piperx_impact="0.02 0.10"/>
+</body>
